@@ -1,0 +1,36 @@
+---
+import Base from '../../layouts/Base.astro';
+import { u } from '../../lib/url';
+import { thoughts } from '../../data/site';
+
+export function getStaticPaths() {
+  return thoughts.map((t, i) => ({
+    params: { slug: t.slug },
+    props: { thought: t, next: thoughts[(i + 1) % thoughts.length] },
+  }));
+}
+
+const { thought: t, next } = Astro.props;
+---
+
+<Base title={t.title} description={t.summary} section="thoughts">
+  <article class="wrap page-head">
+    <a class="back mono" href={u('/#thoughts')}>← All thoughts</a>
+    <p class="mono" style="color:var(--accent);margin:0 0 1rem">Note {t.n}</p>
+    <h1 class="page-title">{t.title}</h1>
+    <p class="page-lede">{t.summary}</p>
+
+    <div class="prose" style="max-width:46rem">
+      <div class="prose-block" style="grid-template-columns:1fr">
+        <div>
+          {t.body.map((para) => <p>{para}</p>)}
+        </div>
+      </div>
+    </div>
+
+    <a class="next" href={u(`/thoughts/${next.slug}/`)}>
+      <span class="mono">Next note →</span>
+      <strong>{next.title}</strong>
+    </a>
+  </article>
+</Base>

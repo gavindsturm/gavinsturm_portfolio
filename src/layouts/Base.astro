@@ -1,0 +1,109 @@
+---
+import '@fontsource-variable/inter-tight';
+import '@fontsource/instrument-serif/400.css';
+import '@fontsource/instrument-serif/400-italic.css';
+import '@fontsource/dm-mono/400.css';
+import '@fontsource/dm-mono/500.css';
+import '../styles/global.css';
+import { u } from '../lib/url';
+import { profile } from '../data/site';
+import Contact from '../components/Contact.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  section?: 'projects' | 'thoughts' | 'home';
+}
+
+const { title, description = profile.description, section = 'home' } = Astro.props;
+const fullTitle = title ? `${title} · ${profile.name}` : `${profile.name} · ${profile.role}`;
+const links = [
+  { href: u('/'), label: 'Home', key: 'home' },
+  { href: u('/#projects'), label: 'Projects', key: 'projects' },
+  { href: u('/#experience'), label: 'Experience', key: 'experience' },
+  { href: u('/#thoughts'), label: 'Thoughts', key: 'thoughts' },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#ece8e0" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href={u('/favicon.svg')} />
+    <script is:inline>
+      document.documentElement.classList.add('js');
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="nav">
+      <div class="wrap">
+        <a class="brand" href={u('/')} aria-label="Gavin Sturm, home"><i></i>GS</a>
+        <nav aria-label="Primary">
+          <ul>
+            {
+              links.map((l) => (
+                <li>
+                  <a href={l.href} aria-current={l.key === section && l.key !== 'home' ? 'page' : undefined}>
+                    {l.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <Contact />
+    <script is:inline>
+      (function () {
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var els = document.querySelectorAll('[data-reveal]');
+        var counters = document.querySelectorAll('[data-count]');
+
+        function format(n, el) {
+          return Math.round(n).toLocaleString('en-US');
+        }
+        function runCount(el) {
+          var target = parseFloat(el.getAttribute('data-count'));
+          if (reduce) { el.textContent = format(target); return; }
+          var start = null, dur = 1500;
+          function step(t) {
+            if (start === null) start = t;
+            var p = Math.min((t - start) / dur, 1);
+            var eased = 1 - Math.pow(1 - p, 4);
+            el.textContent = format(target * eased);
+            if (p < 1) requestAnimationFrame(step);
+          }
+          requestAnimationFrame(step);
+        }
+
+        if (!('IntersectionObserver' in window)) {
+          els.forEach(function (e) { e.classList.add('in'); });
+          return;
+        }
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (!en.isIntersecting) return;
+            en.target.classList.add('in');
+            var c = en.target.querySelector('[data-count]');
+            if (c) runCount(c);
+            io.unobserve(en.target);
+          });
+        }, { threshold: 0.18, rootMargin: '0px 0px -6% 0px' });
+        counters.forEach(function (c) { if (!reduce) c.textContent = '0'; });
+        els.forEach(function (e) { io.observe(e); });
+      })();
+    </script>
+  </body>
+</html>

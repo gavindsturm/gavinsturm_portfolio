@@ -1,0 +1,25 @@
+---
+import { EMAIL, GITHUB, LINKEDIN } from '../data/contact';
+const year = new Date().getFullYear();
+---
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="sec-head" style="border-color: rgba(236,232,224,.4)">
+      <h2>Contact</h2>
+      <span class="mono" style="color: rgba(236,232,224,.6)">Open to a conversation</span>
+    </div>
+    <h2 class="display" data-reveal>
+      Let’s <span class="serif">talk.</span>
+    </h2>
+    <a class="contact-mail" href={`mailto:${EMAIL}`} data-reveal style="--d: 120ms">{EMAIL}</a>
+    <ul class="contact-links" data-reveal style="--d: 200ms">
+      <li><a href={LINKEDIN} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
+      <li><a href={GITHUB} target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
+    </ul>
+    <div class="foot mono">
+      <span>© {year} Gavin Sturm</span>
+      <span>Forward Deployed Engineer</span>
+    </div>
+  </div>
+</section>

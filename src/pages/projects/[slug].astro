@@ -1,0 +1,85 @@
+---
+import Base from '../../layouts/Base.astro';
+import { u } from '../../lib/url';
+import { projects } from '../../data/site';
+
+export function getStaticPaths() {
+  return projects.map((p, i) => ({
+    params: { slug: p.slug },
+    props: { project: p, next: projects[(i + 1) % projects.length] },
+  }));
+}
+
+const { project: p, next } = Astro.props;
+---
+
+<Base title={p.title} description={p.summary} section="projects">
+  <article class="wrap page-head">
+    <a class="back mono" href={u('/#projects')}>← All projects</a>
+    <p class="mono" style="color:var(--accent);margin:0 0 1rem">Case study {p.n}</p>
+    <h1 class="page-title">{p.title}</h1>
+    <p class="page-lede">{p.summary}</p>
+
+    <dl class="facts">
+      <div>
+        <dt class="mono">Client</dt>
+        <dd>{p.client}</dd>
+      </div>
+      <div>
+        <dt class="mono">Role</dt>
+        <dd>{p.role}</dd>
+      </div>
+      <div>
+        <dt class="mono">Stack</dt>
+        <dd>{p.stack.join(' · ')}</dd>
+      </div>
+    </dl>
+
+    {
+      p.metrics.length > 0 && (
+        <div class="metrics">
+          {p.metrics.map((m) => (
+            <div class="metric">
+              <b>{m.value}</b>
+              <span>{m.label}</span>
+            </div>
+          ))}
+        </div>
+      )
+    }
+
+    <div class="prose">
+      <div class="prose-block">
+        <span class="mono">Context</span>
+        <p>{p.context}</p>
+      </div>
+      <div class="prose-block">
+        <span class="mono">What I built</span>
+        <ul>
+          {p.built.map((b) => <li>{b}</li>)}
+        </ul>
+      </div>
+      {
+        p.outcome && (
+          <div class="prose-block">
+            <span class="mono">Outcome</span>
+            <p class="outcome">{p.outcome}</p>
+          </div>
+        )
+      }
+      {
+        p.note && (
+          <div class="prose-block">
+            <span class="mono">Note</span>
+            <p class="note">{p.note}</p>
+          </div>
+        )
+      }
+    </div>
+
+    <a class="next" href={u(`/projects/${next.slug}/`)}>
+      <span class="mono">Next case study →</span>
+      <strong>{next.title}</strong>
+    </a>
+  </article>
+</Base>

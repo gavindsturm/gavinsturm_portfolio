@@ -1,0 +1,242 @@
+---
+import Base from '../layouts/Base.astro';
+import { Image } from 'astro:assets';
+import portrait from '../assets/gavin.png';
+import { u } from '../lib/url';
+import { EMAIL } from '../data/contact';
+import {
+  profile,
+  ticker,
+  stats,
+  method,
+  projects,
+  alsoShipped,
+  experience,
+  education,
+  skills,
+  thoughts,
+} from '../data/site';
+
+const tickerItems = [...ticker];
+---
+
+<Base>
+  <section class="hero" id="home">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow mono">
+            <span><b>●</b> {profile.role}</span>
+            <span>Vertex</span>
+            <span>Previously Leaping AI (YC)</span>
+          </div>
+          <h1 aria-label={profile.name}>
+            <span aria-hidden="true"><b>Gavin</b></span>
+            <span aria-hidden="true"><b>Sturm</b></span>
+          </h1>
+        </div>
+        <div class="hero-photo">
+          <Image
+            src={portrait}
+            alt="Portrait of Gavin Sturm"
+            widths={[480, 768, 1024]}
+            sizes="(min-width: 880px) 34rem, 62vw"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </div>
+      </div>
+      <div class="hero-bottom">
+        <p class="hero-tag">I embed with customers and <em>ship AI that works.</em></p>
+        <div>
+          <p class="hero-intro">{profile.intro}</p>
+          <div class="hero-cta">
+            <a class="btn solid" href="#projects">See the work <span class="arr">↓</span></a>
+            <a class="btn" href={`mailto:${EMAIL}`}>Get in touch <span class="arr">↗</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      {
+        [0, 1].map(() => (
+          <div class="ticker-set">
+            {tickerItems.map((t) => (
+              <>
+                <span>{t}</span>
+                <i />
+              </>
+            ))}
+          </div>
+        ))
+      }
+    </div>
+  </div>
+
+  <section class="sec" id="numbers">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>By the numbers</h2>
+        <span class="mono">02</span>
+      </div>
+      <div class="stats">
+        {
+          stats.map((s, i) => (
+            <div class="stat" data-reveal style={`--d:${i * 80}ms`}>
+              <div class="stat-num">
+                <span data-count={s.value}>{s.value}</span>
+                {s.suffix && <sup>{s.suffix}</sup>}
+              </div>
+              <div>
+                <p class="stat-label">{s.label}</p>
+                <p class="stat-note">{s.note}</p>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="sec method" id="method">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>How I work</h2>
+        <span class="mono">03</span>
+      </div>
+      <h2 class="display" data-reveal>
+        Close to the customer, <span class="serif">in the details.</span>
+      </h2>
+      <ol class="method-list">
+        {
+          method.map((m, i) => (
+            <li data-reveal style={`--d:${i * 70}ms`}>
+              <span class="method-n">({m.n})</span>
+              <h3 class="method-t">{m.title}</h3>
+              <p class="method-b">{m.body}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec" id="projects">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Projects</h2>
+        <span class="mono">04 / {String(projects.length).padStart(2, '0')} case studies</span>
+      </div>
+      <ul class="plist">
+        {
+          projects.map((p, i) => (
+            <li data-reveal style={`--d:${Math.min(i, 3) * 50}ms`}>
+              <a class="prow" href={u(`/projects/${p.slug}/`)}>
+                <span class="prow-n">{p.n}</span>
+                <div>
+                  <h3 class="prow-t">{p.title}</h3>
+                  <p class="prow-s">{p.summary}</p>
+                  <div class="tags">
+                    {p.tags.map((t) => (
+                      <span class="tag">{t}</span>
+                    ))}
+                  </div>
+                </div>
+                <div class="prow-meta">
+                  {p.client}
+                  <br />
+                  {p.role}
+                </div>
+                <span class="prow-arr" aria-hidden="true">↗</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="also" data-reveal>
+        <span class="mono">Also shipped</span>
+        {
+          alsoShipped.map((a) => (
+            <div>
+              <h3>{a.title}</h3>
+              <p>{a.body}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="experience" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Experience</h2>
+        <span class="mono">05</span>
+      </div>
+      {
+        experience.map((x, i) => (
+          <div class="xrow" data-reveal style={`--d:${i * 60}ms`}>
+            <div class="xrow-when mono">{x.period}</div>
+            <div>
+              <h3>
+                {x.org} <span class="serif">/ {x.role}</span>
+              </h3>
+              {x.where && <p class="xrow-where">{x.where}</p>}
+              <ul>
+                {x.bullets.map((b) => (
+                  <li>{b}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        ))
+      }
+      <div class="xrow" data-reveal>
+        <div class="xrow-when mono">{education.period}</div>
+        <div>
+          <h3>
+            {education.org.split(',')[0]} <span class="serif">/ Education</span>
+          </h3>
+          <p class="xrow-where">{education.title}, {education.org.split(',').slice(1).join(',').trim()}</p>
+        </div>
+      </div>
+      <div class="skills" data-reveal>
+        {
+          skills.map((s) => (
+            <div class="skill">
+              <span class="mono">{s.label}</span>
+              <span>{s.value}</span>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="thoughts" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Thoughts</h2>
+        <span class="mono">06</span>
+      </div>
+      <ul class="tlist">
+        {
+          thoughts.map((t, i) => (
+            <li data-reveal style={`--d:${i * 60}ms`}>
+              <a class="trow" href={u(`/thoughts/${t.slug}/`)}>
+                <span class="mono">{t.n}</span>
+                <div>
+                  <h3>{t.title}</h3>
+                  <p>{t.summary}</p>
+                </div>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</Base>

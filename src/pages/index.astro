@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { Image } from 'astro:assets';
-import portrait from '../assets/gavin.png';
+import portrait from '../assets/gavin-paper.png';
 import { u } from '../lib/url';
 import { EMAIL } from '../data/contact';
 import {
@@ -54,7 +54,7 @@ import {
           </em>
         </p>
         <div>
-          <p class="hero-intro">{profile.intro}</p>
+          <p class="hero-intro" set:html={profile.intro.replace('e-filing', '<span class="nb">e-filing</span>')} />
           <div class="hero-cta">
             <a class="btn solid" href="#projects">See the work <span class="arr">↓</span></a>
             <a class="btn" href={`mailto:${EMAIL}`}>Get in touch <span class="arr">↗</span></a>

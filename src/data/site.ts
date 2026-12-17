@@ -11,17 +11,6 @@ export const profile = {
     'Gavin Sturm is a Forward Deployed Engineer at Vertex, building AI for global tax compliance, e-file and document testing. Previously at Leaping AI (YC).',
 };
 
-export const ticker = [
-  'ERP data',
-  'Tax AI',
-  'E-file',
-  'Document testing',
-  'Voice AI',
-  'Compliance',
-  'Customer discovery',
-  'Air-gapped LLMs',
-];
-
 export const stats = [
   {
     value: 183,
@@ -227,8 +216,7 @@ export const alsoShipped = [
 
 export const experience = [
   {
-    // TODO(gavin): add the start date.
-    period: 'Present',
+    period: 'Sep 2026 – Present',
     role: 'Forward Deployed Engineer',
     org: 'Vertex, Inc.',
     where: '',
@@ -238,8 +226,8 @@ export const experience = [
     ],
   },
   {
-    // TODO(gavin): add the dates and confirm your title.
-    period: '',
+    // TODO(gavin): confirm the end date (assumed to be when Vertex started) and your title.
+    period: 'May – Sep 2026',
     role: 'Forward Deployed Engineer',
     org: 'Leaping AI',
     where: 'San Francisco · Y Combinator',
@@ -249,8 +237,8 @@ export const experience = [
     ],
   },
   {
-    // TODO(gavin): add the end date if this role has ended.
-    period: 'Sep 2024',
+    // TODO(gavin): add the end date (shown as "From Sep 2024" until then).
+    period: 'From Sep 2024',
     role: 'Forward Deployed Engineer',
     org: 'HudsonSky',
     where: '',
